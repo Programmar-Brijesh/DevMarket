@@ -1,0 +1,49 @@
+/* Mobile Adjustments */
+@media (max-width: 991.98px) {
+    .header-search {
+        width: 100%;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .mega-menu {
+        padding: 1rem;
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+    }
+    
+    .navbar-collapse {
+        background-color: var(--bg-main);
+        padding: 1rem;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sticky);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 1050;
+    }
+}
+
+/* Ensure Dropdowns work properly on Desktop hover */
+@media (min-width: 992px) {
+    .dropdown:hover > .dropdown-menu {
+        display: block;
+        animation: fadeIn 0.2s ease-in-out;
+    }
+    .header-search {
+        min-width: 240px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .header-search {
+        min-width: 320px;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

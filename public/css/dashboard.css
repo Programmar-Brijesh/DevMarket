@@ -1,0 +1,166 @@
+/* 
+ * Premium Dashboard Styles
+ * Relies entirely on Bootstrap 5 CSS variables to automatically 
+ * integrate with your Light/Dark theme toggler.
+ */
+
+/* Layout & Dimensions */
+:root {
+    --sidebar-width: 280px;
+    --dashboard-transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dashboard-wrapper {
+    overflow-x: hidden;
+}
+
+/* Sidebar Setup */
+.dashboard-sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+}
+
+/* Sidebar Custom Scrollbar */
+.dashboard-sidebar .sidebar-menu::-webkit-scrollbar {
+    width: 6px;
+}
+.dashboard-sidebar .sidebar-menu::-webkit-scrollbar-track {
+    background: transparent;
+}
+.dashboard-sidebar .sidebar-menu::-webkit-scrollbar-thumb {
+    background-color: var(--bs-border-color);
+    border-radius: 10px;
+}
+
+/* Typography Helpers */
+.text-xs {
+    font-size: 0.7rem;
+}
+.fs-7 {
+    font-size: 0.75rem;
+}
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+.max-w-sm {
+    max-width: 400px;
+    margin-inline: auto;
+}
+.min-h-300 {
+    min-height: 300px;
+}
+
+/* Sidebar Links */
+.sidebar-link {
+    color: var(--bs-secondary-color);
+    padding: 0.7rem 1rem;
+    transition: var(--dashboard-transition);
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    color: var(--bs-primary);
+    background-color: var(--bs-primary-bg-subtle);
+}
+
+.sidebar-link i {
+    transition: var(--dashboard-transition);
+}
+
+.sidebar-link:hover i,
+.sidebar-link.active i {
+    transform: scale(1.1);
+}
+
+/* Hover Cards (Quick Actions & Categories) */
+.action-card,
+.category-card,
+.resource-link {
+    transition: var(--dashboard-transition);
+}
+
+.action-card:hover,
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Dark Mode Adjustments for Shadows */
+[data-bs-theme="dark"] .action-card:hover,
+[data-bs-theme="dark"] .category-card:hover {
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+    border-color: var(--bs-border-color) !important;
+}
+
+.resource-link:hover h6 {
+    color: var(--bs-primary) !important;
+}
+
+.resource-link:hover i.bi-chevron-right {
+    opacity: 1 !important;
+    transform: translateX(4px);
+}
+.resource-link i.bi-chevron-right {
+    transition: var(--dashboard-transition);
+}
+
+.hover-link {
+    transition: var(--dashboard-transition);
+}
+.hover-link:hover {
+    letter-spacing: 0.5px;
+}
+
+/* Announcement Card Styling */
+.announcement-card {
+    background: linear-gradient(145deg, var(--bs-body-bg), var(--bs-tertiary-bg));
+    border: 1px solid var(--bs-border-color-translucent) !important;
+}
+.bg-shape {
+    pointer-events: none;
+}
+
+/* Empty State Styling */
+.empty-state-icon {
+    border: 1px dashed var(--bs-border-color);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 991.98px) {
+    .dashboard-sidebar {
+        position: fixed;
+        left: calc(-1 * var(--sidebar-width));
+        box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    .dashboard-sidebar.show {
+        left: 0;
+    }
+
+    [data-bs-theme="dark"] .dashboard-sidebar.show {
+        box-shadow: 0 0 20px rgba(0,0,0,0.8);
+    }
+    
+    /* Overlay for mobile */
+    .dashboard-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0,0,0,0.5);
+        z-index: 1010;
+        opacity: 0;
+        visibility: hidden;
+        transition: var(--dashboard-transition);
+        backdrop-filter: blur(2px);
+    }
+    
+    .dashboard-overlay.show {
+        opacity: 1;
+        visibility: visible;
+    }
+}

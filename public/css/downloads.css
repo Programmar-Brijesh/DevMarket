@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Premium Downloads / Purchases Page UI
+   Digital Marketplace Aesthetics (CodeCanyon, ThemeForest, Gumroad)
+   ========================================================================== */
+
+/* Typography & Layout */
+.downloads-page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Icon */
+.header-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+/* Sticky Sidebar positioning */
+@media (min-width: 992px) {
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+        z-index: 10;
+    }
+}
+
+/* Hover Utilities & Transitions */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.08) !important;
+}
+
+.product-card:hover, .featured-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.08) !important;
+}
+
+/* Thumbnail Placeholders (Developer Friendly Gradients) */
+.thumbnail-placeholder {
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Custom Input Focus States */
+.custom-input {
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.15);
+    background-color: var(--bs-body-bg) !important;
+    border: 1px solid var(--bs-primary) !important;
+}
+
+/* Pagination Styling */
+.custom-pagination .page-link {
+    border-color: var(--bs-border-color);
+    color: var(--bs-body-color);
+    box-shadow: none;
+    border-radius: 0.375rem; /* Bootstrap rounded-3 */
+    margin: 0 2px;
+}
+
+.custom-pagination .page-item:first-child .page-link,
+.custom-pagination .page-item:last-child .page-link {
+    border-radius: 0.375rem;
+}
+
+.custom-pagination .page-item.active .page-link {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+    color: #fff;
+}
+
+/* Custom Colors for Tech Badges */
+.bg-purple { background-color: #6f42c1; }
+.text-purple { color: #6f42c1; }
+
+/* Disabled Links (href="#") */
+.disabled-link {
+    cursor: default;
+}
+
+.disabled-link:hover:not(.dropdown-item):not(.page-link):not(.list-group-item) {
+    opacity: 0.85;
+}
+
+.list-group-item.disabled-link:hover {
+    background-color: var(--bs-secondary-bg) !important;
+}
+
+/* Dark Mode Adjustments */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .modal-content,
+[data-bs-theme="dark"] .bg-body {
+    background-color: var(--bs-body-bg) !important;
+}
+
+[data-bs-theme="dark"] .bg-body-tertiary {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-bs-theme="dark"] .thumbnail-placeholder {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}

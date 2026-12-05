@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Premium Support Center UI
+   Matches SaaS Dashboard Aesthetics (GitHub, Stripe, Shopify, Vercel)
+   ========================================================================== */
+
+/* Typography & Layout */
+.support-page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Icon Wrapper */
+.header-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+/* Sticky Sidebar positioning */
+@media (min-width: 992px) {
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+        z-index: 10;
+    }
+}
+
+/* Cards & Hover Effects */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.05) !important;
+}
+
+.support-option-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Custom Input Focus States */
+.custom-input {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-input:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.form-floating > label {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+}
+
+/* File Upload Wrapper */
+.file-upload-wrapper {
+    border: 2px dashed var(--bs-border-color) !important;
+}
+
+.file-upload-wrapper:hover {
+    border-color: var(--bs-primary) !important;
+    background-color: rgba(var(--bs-primary-rgb), 0.02) !important;
+}
+
+.file-upload-wrapper.dragover {
+    border-color: var(--bs-primary) !important;
+    background-color: rgba(var(--bs-primary-rgb), 0.05) !important;
+}
+
+/* Accordion Styling */
+.custom-accordion .accordion-button {
+    box-shadow: none !important;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.custom-accordion .accordion-button:not(.collapsed) {
+    color: var(--bs-primary);
+    background-color: transparent;
+}
+
+/* System Status Ping Animation */
+.status-ping {
+    animation: ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+    opacity: 0.7;
+}
+
+@keyframes ping {
+    75%, 100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+
+/* Utility / Hover Classes */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.group-hover:hover .group-hover-text {
+    color: var(--bs-primary);
+}
+
+/* Custom Colors */
+.bg-purple {
+    background-color: #6f42c1;
+}
+.text-purple {
+    color: #6f42c1;
+}
+
+/* Disabled Links (href="#") */
+.disabled-link {
+    cursor: default;
+}
+
+.disabled-link:hover:not(.list-group-item):not(.group-hover) {
+    background-color: inherit !important;
+    border-color: inherit !important;
+    color: inherit !important;
+    opacity: 0.8;
+}
+
+.list-group-item.disabled-link:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+/* Dark Mode Adjustments */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .custom-input,
+[data-bs-theme="dark"] .accordion-item {
+    background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .bg-body-tertiary {
+    background-color: rgba(255, 255, 255, 0.03) !important;
+}
+
+[data-bs-theme="dark"] .list-group-item.disabled-link:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 {
+    background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+}

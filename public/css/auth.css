@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Authentication System Styles (Mobile First)
+   ========================================================================== */
+
+/* Layout & Containers */
+.auth-wrapper {
+    width: 100%;
+}
+
+.auth-form-col {
+    background-color: var(--bg-main, #ffffff);
+}
+
+.auth-form-container {
+    max-width: 420px; /* Optimal reading width for forms */
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Inputs & Form Controls */
+.auth-form .form-control,
+.auth-form .input-group-text {
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border-color: var(--border-color, #e5e7eb);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-form .form-control:focus {
+    background-color: var(--bg-main, #ffffff);
+    border-color: var(--brand-primary, #4338ca);
+    box-shadow: 0 0 0 3px rgba(67, 56, 202, 0.15);
+}
+
+.auth-form .form-control:focus + .input-group-text,
+.auth-form .input-group:focus-within .input-group-text,
+.auth-form .input-group:focus-within .btn-outline-secondary {
+    border-color: var(--brand-primary, #4338ca);
+}
+
+/* Buttons */
+.hover-elevation {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-elevation:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+}
+
+/* Password Meter */
+.meter-bar {
+    transition: background-color 0.3s ease;
+}
+.req-item i.bi-circle {
+    font-size: 0.6rem;
+    vertical-align: middle;
+}
+.req-item.met i::before {
+    content: "\F26A"; /* bi-check-circle-fill */
+    color: var(--brand-secondary, #10b981);
+}
+.req-item.met {
+    color: var(--text-primary, #1f2937) !important;
+}
+
+/* Right Panel (Desktop Promo) */
+.auth-promo-col {
+    background: linear-gradient(135deg, var(--brand-primary, #4338ca) 0%, #312e81 100%);
+}
+
+.promo-blob {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.max-w-600 {
+    max-width: 600px;
+}
+
+.backdrop-blur {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* Animations */
+.fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 991.98px) {
+    .auth-form-container {
+        padding: 1rem 0;
+    }
+}

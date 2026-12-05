@@ -1,0 +1,201 @@
+/* =========================================
+   Tagda / Premium Admin Login Styles
+   ========================================= */
+
+body, html {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+}
+
+/* Fonts */
+.font-outfit { font-family: 'Outfit', sans-serif; }
+.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif; }
+.tracking-wide { letter-spacing: 1px; }
+
+/* -----------------------------------------
+   LEFT PANEL (Dark Enterprise Branding)
+   ----------------------------------------- */
+.admin-brand-panel {
+    background-color: #0b1120; /* Very dark slate blue */
+    overflow: hidden;
+}
+
+/* Techy Grid Background */
+.tech-grid {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: 0;
+}
+
+/* Glowing Orbs for that modern tech feel */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    z-index: 0;
+}
+.orb-1 {
+    width: 400px; height: 400px;
+    background: rgba(13, 110, 253, 0.2);
+    top: -100px; left: -100px;
+}
+.orb-2 {
+    width: 500px; height: 500px;
+    background: rgba(111, 66, 193, 0.15);
+    bottom: -150px; right: -150px;
+}
+
+.z-index-1 { position: relative; z-index: 1; }
+.text-primary-glow {
+    color: #3b82f6;
+    text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+}
+.shadow-text { text-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+
+/* Glassmorphism Stats Card */
+.max-w-350 { max-width: 350px; }
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.pulse-dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background-color: #198754;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7);
+    animation: pulseDot 2s infinite;
+}
+@keyframes pulseDot {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(25, 135, 84, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(25, 135, 84, 0); }
+}
+
+/* Floating Animation for Card */
+.animate-float {
+    animation: floatCard 6s ease-in-out infinite;
+}
+@keyframes floatCard {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* -----------------------------------------
+   RIGHT PANEL (Login Form)
+   ----------------------------------------- */
+.form-panel {
+    background: #ffffff;
+}
+.max-w-450 { max-width: 450px; width: 100%; }
+
+/* Form Fade In */
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Premium Input Fields */
+.admin-input-group {
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.admin-input-group .input-group-text {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    padding: 1rem 1.25rem;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+.admin-input-group .form-control {
+    background: transparent;
+    border: none;
+    padding: 1rem 1rem 1rem 0;
+    font-size: 1rem;
+    color: #1e293b;
+    font-weight: 500;
+    box-shadow: none !important;
+}
+.admin-input-group .form-control::placeholder {
+    color: #cbd5e1;
+    font-weight: 400;
+}
+
+/* Input Focus Effects */
+.admin-input-group:focus-within {
+    background: #ffffff;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+.admin-input-group:focus-within .input-group-text {
+    color: #3b82f6;
+}
+
+/* Error States */
+.is-invalid-group {
+    border-color: #ef4444 !important;
+    background-color: #fef2f2;
+}
+.is-invalid-group:focus-within {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.15) !important;
+}
+.is-invalid-group .input-group-text {
+    color: #ef4444 !important;
+}
+
+/* Custom Checkbox */
+.custom-checkbox .form-check-input {
+    width: 1.25rem; height: 1.25rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 4px;
+    margin-top: 0.15rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.custom-checkbox .form-check-input:checked {
+    background-color: #0d6efd; border-color: #0d6efd;
+}
+.custom-checkbox .form-check-label { cursor: pointer; }
+
+/* Links */
+.auth-link { transition: color 0.2s ease; }
+.auth-link:hover { color: #0a58ca !important; }
+.cursor-pointer { cursor: pointer; }
+
+/* Big Admin Login Button */
+.btn-admin-login {
+    background: linear-gradient(135deg, #0d6efd 0%, #0043a8 100%);
+    border: none;
+    box-shadow: 0 10px 25px -5px rgba(13, 110, 253, 0.4) !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-admin-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 20px 30px -10px rgba(13, 110, 253, 0.5) !important;
+}
+.btn-admin-login:active {
+    transform: translateY(1px);
+    box-shadow: 0 5px 15px -5px rgba(13, 110, 253, 0.4) !important;
+}
+
+/* Mobile Tweaks */
+@media (max-width: 991.98px) {
+    .form-panel { background: #f8fafc; }
+    .admin-input-group { background: #ffffff; }
+}

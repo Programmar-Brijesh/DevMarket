@@ -1,0 +1,119 @@
+.site-header {
+    background-color: var(--header-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    transition: box-shadow var(--transition-fast), background-color var(--transition-normal);
+    z-index: 1040;
+}
+
+.site-header.is-sticky {
+    box-shadow: var(--shadow-sticky);
+}
+
+/* --- Responsive Search Bar Expansion --- */
+/* Ye search bar ko dabne nahi dega desktop par */
+@media (min-width: 992px) {
+    .header-search {
+        min-width: 320px; 
+    }
+}
+
+/* Search Bar Colors & Focus */
+.header-search .input-group-text {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-color);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.header-search .form-control {
+    background-color: var(--bg-subtle);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+    border-left: none;
+    transition: all var(--transition-fast);
+}
+
+.header-search .form-control:focus {
+    box-shadow: none;
+    border-color: var(--brand-primary);
+    background-color: var(--bg-main);
+}
+
+.header-search .form-control:focus + .input-group-text,
+.header-search:focus-within .input-group-text {
+    border-color: var(--brand-primary);
+    background-color: var(--bg-main);
+}
+
+/* Navigation Links */
+.navbar-nav .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.navbar-nav .nav-link:hover, 
+.navbar-nav .nav-link.active {
+    color: var(--brand-primary);
+    background-color: var(--bg-subtle);
+}
+
+/* Mega Menu Structure */
+.dropdown-mega {
+    position: static !important;
+}
+
+.mega-menu {
+    width: 100%;
+    left: 0;
+    right: 0;
+    padding: 2rem; /* Reverted to 2rem for normal height inside menu */
+    border: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background-color: var(--bg-main);
+    box-shadow: var(--shadow-sticky);
+    margin-top: 0;
+    transition: background-color var(--transition-normal);
+}
+
+.mega-menu-title {
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+}
+
+.mega-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mega-menu-list li {
+    margin-bottom: 0.5rem;
+}
+
+.mega-menu-list a {
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.mega-menu-list a:hover {
+    color: var(--brand-primary);
+}
+
+/* Perfecting Dropdown Item Hover */
+.dropdown-item:hover, .dropdown-item:focus {
+    background-color: var(--bg-subtle);
+}

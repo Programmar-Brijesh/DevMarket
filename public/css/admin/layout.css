@@ -1,0 +1,55 @@
+:root {
+    --header-height: 64px;
+    --sidebar-width: 260px;
+    --app-bg: #f8f9fa;
+    --app-color: #212529;
+    --border-color: #eaedf1;
+    --primary-color: #0d6efd;
+    --transition-speed: 0.2s;
+}
+
+[data-bs-theme="dark"] {
+    --app-bg: #121417;
+    --app-color: #e9ecef;
+    --border-color: #2b3035;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--app-bg);
+    color: var(--app-color);
+    -webkit-font-smoothing: antialiased;
+}
+
+.admin-wrapper {
+    min-height: 100vh;
+    padding-top: var(--header-height);
+}
+
+.admin-main {
+    transition: margin-left var(--transition-speed) ease-in-out;
+    width: 100%;
+}
+
+@media (min-width: 992px) {
+    .admin-main {
+        margin-left: var(--sidebar-width);
+        width: calc(100% - var(--sidebar-width));
+    }
+}
+
+/* Custom Scrollbar for modern enterprise look */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 100, 100, 0.2);
+    border-radius: 10px;
+}
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+    background-color: rgba(100, 100, 100, 0.4);
+}

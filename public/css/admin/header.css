@@ -1,0 +1,68 @@
+.admin-header {
+    height: var(--header-height);
+    background-color: var(--bs-body-bg);
+    border-color: var(--border-color) !important;
+    z-index: 1030;
+    transition: background-color var(--transition-speed);
+}
+
+.brand-logo {
+    min-width: 180px;
+}
+
+.max-w-400 {
+    max-width: 400px;
+}
+
+/* Minimal Search Input */
+.search-wrapper .input-group-text,
+.search-wrapper .form-control {
+    background-color: var(--bs-secondary-bg);
+    border-color: transparent;
+    transition: all 0.3s ease;
+}
+
+.search-wrapper .form-control:focus {
+    background-color: var(--bs-body-bg);
+    border-color: var(--primary-color);
+}
+.search-wrapper .form-control:focus + .input-group-text,
+.search-wrapper:focus-within .input-group-text {
+    background-color: var(--bs-body-bg);
+    border-color: var(--primary-color);
+}
+
+/* Icon Buttons */
+.btn-icon {
+    color: var(--bs-body-color);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    transition: background-color 0.2s;
+}
+
+.btn-icon:hover {
+    background-color: var(--bs-secondary-bg);
+    color: var(--primary-color);
+}
+
+/* Dropdowns */
+.dropdown-toggle-hidden::after {
+    display: none;
+}
+.avatar-img {
+    object-fit: cover;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+}
+.dropdown:hover .avatar-img {
+    border-color: var(--primary-color);
+}
+.notification-dropdown {
+    width: 320px;
+}

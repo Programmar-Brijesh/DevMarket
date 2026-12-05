@@ -1,0 +1,117 @@
+/* ==========================================================================
+   Premium Edit Profile UI
+   Matches SaaS Dashboard Aesthetics (Stripe, GitHub, Vercel)
+   ========================================================================== */
+
+/* Typography & Layout */
+.profile-edit-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Sticky Sidebar positioning */
+@media (min-width: 992px) {
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+        z-index: 10;
+    }
+}
+
+/* Avatar Header (Small) */
+.avatar-header {
+    width: 64px;
+    height: 64px;
+    flex-shrink: 0;
+}
+
+/* Avatar Edit Wrapper (Large) */
+.avatar-edit-wrapper {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    margin-top: -60px; /* Pull up over the header background */
+    border-radius: 50%;
+}
+
+.avatar-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+    backdrop-filter: blur(2px);
+    transition: all 0.2s ease-in-out;
+}
+
+.avatar-edit-wrapper:hover .avatar-overlay {
+    opacity: 1;
+}
+
+/* Form Controls & Inputs */
+.profile-input {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.profile-input:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.form-floating > label {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+}
+
+/* Social Inputs specific styling */
+.social-input .bi {
+    font-size: 1.1rem;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.social-input input:focus + label,
+.social-input input:not(:placeholder-shown) + label {
+    padding-left: 1rem !important; /* Reset padding for floating label text when active */
+}
+
+/* Cards */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.05) !important;
+}
+
+/* Dark Mode Adjustments */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .profile-input {
+    background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 {
+    background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+}
+
+[data-bs-theme="dark"] .avatar-edit-wrapper img {
+    border-color: var(--bs-body-bg) !important;
+}
+
+/* Button Animations */
+.btn-save-profile {
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-save-profile:active {
+    transform: scale(0.98);
+}
+
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}

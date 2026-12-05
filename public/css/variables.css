@@ -1,0 +1,29 @@
+/* 
+ * Global Variables & Bootstrap 5 Mapping
+ * This ensures no conflicts between custom CSS and Bootstrap's Dark Mode.
+ */
+:root {
+    /* Layout & UI Variables */
+    --transition-fast: 0.2s ease-in-out;
+    --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --shadow-sticky: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+    /* --- THE BRIDGE: Mapping Custom Vars to Bootstrap 5 Native Vars --- */
+    --brand-primary: var(--bs-primary);
+    --brand-primary-hover: #3730a3; /* Assuming a darker indigo for hover */
+    --border-color: var(--bs-border-color);
+    --text-primary: var(--bs-body-color);
+    --text-secondary: var(--bs-secondary-color);
+    --bg-main: var(--bs-body-bg);
+    --bg-subtle: var(--bs-secondary-bg);
+    --header-bg: rgba(var(--bs-body-bg-rgb), 0.95); /* Allows blur effect to work */
+    --footer-bg: var(--bs-tertiary-bg);
+}
+
+/* Dark Mode Specific Overrides */
+[data-bs-theme="dark"] {
+    --shadow-sticky: 0 4px 12px rgba(0, 0, 0, 0.5);
+    --header-bg: rgba(33, 37, 41, 0.95); /* Bootstrap Dark bg-rgb equivalent */
+}

@@ -1,0 +1,112 @@
+/* ==========================================================================
+   Minimal Premium Settings Page UI
+   ========================================================================== */
+
+/* Typography & Layout */
+.settings-page-container {
+    max-width: 1200px; /* Slimmer max-width for simple layouts */
+    margin: 0 auto;
+}
+
+/* Header Icon Wrapper */
+.header-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+/* Sticky Sidebar positioning */
+@media (min-width: 992px) {
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+        z-index: 10;
+    }
+}
+
+/* Cards & Hover Effects */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.05) !important;
+}
+
+.danger-zone-card:hover {
+    box-shadow: 0 .5rem 1rem rgba(var(--bs-danger-rgb), 0.1) !important;
+}
+
+/* Custom Input Focus States */
+.custom-input {
+    border-color: var(--bs-border-color);
+    box-shadow: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.custom-input:focus {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.25rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+.form-floating > label {
+    color: var(--bs-secondary-color);
+    font-weight: 500;
+}
+
+/* Theme Selector Radio Cards */
+.theme-selector input:checked + .theme-card {
+    border-color: var(--bs-primary) !important;
+    background-color: rgba(var(--bs-primary-rgb), 0.05) !important;
+    box-shadow: 0 0 0 2px rgba(var(--bs-primary-rgb), 0.3);
+}
+
+.theme-card {
+    border-color: var(--bs-border-color);
+}
+
+.theme-card:hover {
+    border-color: var(--bs-secondary);
+}
+
+/* Animations */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utilities */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.disabled-link {
+    cursor: default;
+}
+
+.disabled-link:hover {
+    background-color: var(--bs-secondary-bg) !important;
+    color: inherit !important;
+}
+
+/* Dark Mode Adjustments */
+[data-bs-theme="dark"] .card,
+[data-bs-theme="dark"] .custom-input {
+    background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .danger-zone-card {
+    background-color: rgba(var(--bs-danger-rgb), 0.03);
+}
+
+[data-bs-theme="dark"] .theme-card.bg-white {
+    background-color: #f8f9fa !important;
+}

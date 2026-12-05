@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Premium Security Page UI
+   Matches SaaS Dashboard Aesthetics (GitHub, Stripe, Shopify, Vercel)
+   ========================================================================== */
+
+/* Typography & Layout */
+.security-page-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header Icon Wrapper */
+.header-icon-wrapper {
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+/* Sticky Sidebar positioning */
+@media (min-width: 992px) {
+    .sticky-sidebar {
+        position: sticky;
+        top: 2rem;
+        z-index: 10;
+    }
+}
+
+/* Cards & Hover Effects */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.05) !important;
+}
+
+.danger-zone-card:hover {
+    box-shadow: 0 .5rem 1rem rgba(var(--bs-danger-rgb), 0.1) !important;
+}
+
+/* Connected Accounts Row Hover */
+.connected-account-row:hover {
+    background-color: var(--bs-secondary-bg);
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+}
+
+/* Table styling for Active Sessions */
+.device-icon-wrapper {
+    width: 44px;
+    height: 44px;
+}
+
+.custom-table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Score Circle Animation */
+.score-circle-wrapper {
+    width: 120px;
+    height: 120px;
+}
+
+.score-circle {
+    transform: rotate(-90deg);
+}
+
+.score-circle-bg {
+    fill: none;
+    stroke: var(--bs-secondary-bg-subtle);
+    stroke-width: 8;
+}
+
+.score-circle-progress {
+    fill: none;
+    stroke-width: 8;
+    stroke-linecap: round;
+    stroke-dasharray: 314; /* 2 * PI * 50 */
+    stroke-dashoffset: 314; /* Start empty */
+    transition: stroke-dashoffset 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.stroke-warning {
+    stroke: var(--bs-warning);
+}
+
+/* Interactive Elements */
+.transition-all {
+    transition: all 0.3s ease;
+}
+
+.btn-hover:active {
+    transform: scale(0.98);
+}
+
+.disabled-link {
+    cursor: default;
+    opacity: 0.8;
+}
+
+.disabled-link:hover {
+    background-color: transparent !important;
+    border-color: inherit !important;
+    color: inherit !important;
+}
+
+/* Dark Mode Adjustments */
+[data-bs-theme="dark"] .card {
+    background-color: var(--bs-body-bg);
+}
+
+[data-bs-theme="dark"] .bg-primary.bg-opacity-10 {
+    background-color: rgba(var(--bs-primary-rgb), 0.15) !important;
+}
+
+[data-bs-theme="dark"] .danger-zone-card {
+    background-color: rgba(var(--bs-danger-rgb), 0.03);
+}
+
+[data-bs-theme="dark"] .table-light {
+    background-color: var(--bs-secondary-bg);
+    color: var(--bs-body-color);
+}
+
+[data-bs-theme="dark"] .connected-account-row:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+}
